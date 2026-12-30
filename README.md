@@ -1,3 +1,63 @@
+# Submission Notes
+
+- **Role:** Fullstack Developer (Junior) — see [TASKS_FULLSTACK.md](TASKS_FULLSTACK.md)
+- **Branch:** `feat/fullstack-junior`
+
+## Summary of Changes
+
+- **Library & Browse:** Real-time search by title/author and genre filter working together, book detail page (`/books/:id`), add/remove book, status updates (`want-to-read`, `reading`, `read`), manual reading page progress, and preserved search/filter state via URL query params when navigating back.
+- **Discover & Recommendations:** Backend endpoints (`GET /api/discover`, `GET /api/discover/detail`, `GET /api/recommendations`) that fetch and clean data from Open Library (with 5-minute caching and local fallback), support 20 items per page with Load More, synopsis preview modal, and recommendations based on recent reading history.
+- **Database & Auth:** Migrated storage from JSON file to PostgreSQL using SQLAlchemy (`backend/models.py`) with per-user book isolation (`user_id`), a standalone seeder (`backend/seed.py`), and simple token-based login/register (`role: user`). Guests can browse Discover and read synopses, while saving or editing books requires signing in.
+- **Quality & CI:** Added backend unit tests (`backend/test_app.py`) and a GitHub Actions workflow (`.github/workflows/ci.yml`) for backend tests and frontend typecheck, lint, and build.
+
+## How to Run & Test
+
+### Backend (`http://127.0.0.1:5001`)
+```bash
+psql -U postgres -c "CREATE DATABASE book_tracker;"
+
+cd backend
+python -m venv venv
+# Windows: .\venv\Scripts\activate  |  macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
+cp env.development .env   # Update DATABASE_URL with your PostgreSQL password
+python seed.py            # Creates tables and seeds demo accounts + initial books
+python app.py
+```
+*(Without PostgreSQL locally, you can set `DATABASE_URL=sqlite:///books.db` in `backend/.env` and run `python seed.py`.)*
+
+Run backend tests:
+```bash
+cd backend
+python -m unittest discover -s . -p "test_*.py" -v
+```
+
+### Frontend (`http://localhost:8080`)
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Run frontend checks:
+```bash
+cd frontend
+npx tsc --noEmit
+npm run lint
+npm run build
+```
+
+### Demo Accounts (from `seed.py`)
+- `demo@booktracker.app` / `demo1234` (seeded with 8 initial books)
+- `nouval@booktracker.app` / `password123` (empty library for testing per-user separation)
+
+## Notes & Decisions
+- External Open Library calls are routed through Flask so response fields stay consistent, HTML tags in synopses are stripped, and the app falls back to the local database if offline.
+- Authentication uses Flask's built-in `werkzeug.security` and `itsdangerous` to avoid unnecessary dependencies.
+- Updated `SQLAlchemy>=2.0.36` and `psycopg2-binary>=2.9.10` in `backend/requirements.txt` for compatibility with Python 3.11–3.13.
+
+---
+
 # Test Instruction
 
 Hi there! 👋  
