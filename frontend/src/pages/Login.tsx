@@ -103,26 +103,6 @@ const Login = () => {
             </Button>
           </form>
 
-          <div className="bg-blue-50/70 border border-blue-100 rounded-xl p-3 text-xs text-gray-600 flex items-center justify-between gap-2">
-            <div>
-              <p className="font-semibold text-gray-800">Demo Account</p>
-              <p>demo@booktracker.app · demo1234</p>
-            </div>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                setEmail('demo@booktracker.app');
-                setPassword('demo1234');
-                setError(null);
-              }}
-              className="text-xs h-7 px-2.5 bg-white"
-            >
-              Use Demo
-            </Button>
-          </div>
-
           <p className="text-center text-sm text-gray-600">
             Don't have an account?{' '}
             <Link

@@ -48,7 +48,7 @@ npm run build
 ```
 
 ### Demo Accounts (from `seed.py`)
-- `demo@booktracker.app` / `demo1234` (seeded with 8 initial books; also available via **Use Demo** on `/login`)
+- `demo@booktracker.app` / `demo1234` (seeded with 8 initial books)
 - `nouval@booktracker.app` / `password123` (empty library for testing per-user separation)
 
 ## Notes & Decisions
